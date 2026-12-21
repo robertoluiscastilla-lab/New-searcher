@@ -1,9 +1,11 @@
-export function HomePage() {
-  const topMovies = [
-    { rank: 1, title: "Top Movie 1" },
-    { rank: 2, title: "Top Movie 2" },
-    { rank: 3, title: "Top Movie 3" },
-  ];
+import type {Movie} from "../types"
+import {getTopsPoster} from "../services/tmdb.tsx"
+
+interface HomePageProps {
+  topMovies: Movie[];
+}
+
+export function HomePage({topMovies}:HomePageProps) {
 
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col justify-between px-4 py-8 sm:px-8">
@@ -57,29 +59,23 @@ export function HomePage() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-            {topMovies.map((item) => (
+            {topMovies.map((item,index) => (
               <article
-                key={item.rank}
+                key={item.id}
                 className="group relative overflow-hidden rounded-2xl bg-slate-900 border border-slate-800/90 aspect-[2/3] shadow-xl shadow-black/40 transition-all duration-300 hover:-translate-y-1.5 hover:border-amber-400/50"
               >
-                {/* Placeholder visual hasta conectar el poster real de TMDB */}
-                <div className="h-full w-full bg-gradient-to-t from-slate-950 via-slate-900/70 to-slate-800/40 flex items-center justify-center">
-                  <span className="text-xs uppercase tracking-widest text-slate-500 group-hover:text-slate-300 transition-colors">
-                    {item.title}
-                  </span>
-                </div>
 
-                {/* Si ya tienes URL de imagen, reemplaza el bloque de arriba por:
+                {
                 <img
-                  src=""
+                  src={getTopsPoster(index,topMovies)}
                   alt={item.title}
                   className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
                 />
-                */}
+                }
 
                 {/* Número del ranking */}
                 <span className="absolute bottom-3 left-3 flex h-11 w-11 items-center justify-center rounded-xl bg-slate-950/90 border border-amber-400/40 text-xl font-black text-amber-400 shadow-md">
-                  {item.rank}
+                  {index+1}
                 </span>
               </article>
             ))}
