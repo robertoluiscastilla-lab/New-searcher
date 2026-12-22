@@ -1,6 +1,7 @@
 import {useState, useEffect} from 'react'
 import {HomePage} from './components/HomePage'
-import { ResultsPage } from './components/ResultsPage.tsx';
+import {ResultsPage} from './components/ResultsPage.tsx';
+import {FinalView} from './components/FinalView.tsx';
 import type {PageState, Movie, QueryResults} from './types'; 
 import {getTopMovies, findMovies} from "./services/tmdb.tsx"
 
@@ -10,7 +11,7 @@ function App() {
     const [topMovies, setTopMovies] = useState<Movie[]>([]);
     const [query, setQuery] = useState("");
     const [searchResults, setSearchResults] = useState<QueryResults[]>([]) ;
-    const [_finalMovieDetails, setFinalMovieDetails] = useState<QueryResults | null>(null)
+    const [finalMovieDetails, setFinalMovieDetails] = useState<QueryResults | null>(null)
 
 useEffect(() => {
   let cancelled = false;
@@ -54,6 +55,7 @@ async function handleSearchSubmit():Promise<void> {
    <div className="layout-container bg-slate-950">
       {pageState=="home" && <HomePage topMovies={topMovies} query={query} setQuery={setQuery} handleSearchSubmit={handleSearchSubmit}/>}
       {pageState=="results" && <ResultsPage searchResults={searchResults} onBack={() => setPageState("home")} setFinalMovieDetails={setFinalMovieDetails} setPageState={setPageState}/>}
+      {pageState=="finalView" && <FinalView finalMovieDetails={finalMovieDetails} onBack={() => setPageState("results")} />}
     </div>
   );
 }
