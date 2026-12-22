@@ -1,5 +1,6 @@
 import {useState, useEffect} from 'react'
 import {HomePage} from './components/HomePage'
+import { ResultsPage } from './components/ResultsPage.tsx';
 import type {PageState, Movie, QueryResults} from './types'; 
 import {getTopMovies, findMovies} from "./services/tmdb.tsx"
 
@@ -8,7 +9,7 @@ function App() {
     const [pageState, setPageState] = useState<PageState>("home")
     const [topMovies, setTopMovies] = useState<Movie[]>([]);
     const [query, setQuery] = useState("");
-    const [_searchResults, setSearchResults] = useState<QueryResults[]>([]) ;
+    const [searchResults, setSearchResults] = useState<QueryResults[]>([]) ;
 
 useEffect(() => {
   let cancelled = false;
@@ -49,8 +50,9 @@ async function handleSearchSubmit():Promise<void> {
 
 
   return (
-   <div className="layout-container ">
+   <div className="layout-container bg-slate-950">
       {pageState=="home" && <HomePage topMovies={topMovies} query={query} setQuery={setQuery} handleSearchSubmit={handleSearchSubmit}/>}
+      {pageState=="results" && <ResultsPage searchResults={searchResults}/>}
     </div>
   );
 }

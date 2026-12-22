@@ -1,7 +1,9 @@
 import type { Movie, TmdbMovieResponse, QueryResults} from "../types"
 
-const BASE_URL = "https://image.tmdb.org/t/p/w780";
+export const BASE_URL = "https://image.tmdb.org/t/p/w780";
 const API_KEY = import.meta.env.VITE_TMDB_API_KEY;
+
+
 
 
 export async function getTopMovies():Promise<Movie[]> {
@@ -50,6 +52,6 @@ export async function findMovies(movieName:string):Promise<QueryResults[]> {
     console.error("Problems during the launch phase:", error);
   }
   return [];
-  
+
 }
 }
