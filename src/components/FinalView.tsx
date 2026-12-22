@@ -28,7 +28,7 @@ export function FinalView ({finalMovieDetails, onBack}:FinalViewProps) {
   return (
     <section
       aria-label="Movie details"
-      className="w-full max-w-4xl mx-auto px-4 py-8"
+      className="w-full max-w-4xl mx-auto px-4 py-8 bg-slate-950"
     >
       {/* Botón para regresar a results */}
       <div className="mb-6 flex items-center">
