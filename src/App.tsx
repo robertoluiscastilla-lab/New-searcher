@@ -10,6 +10,7 @@ function App() {
     const [topMovies, setTopMovies] = useState<Movie[]>([]);
     const [query, setQuery] = useState("");
     const [searchResults, setSearchResults] = useState<QueryResults[]>([]) ;
+    const [_finalMovieDetails, setFinalMovieDetails] = useState<QueryResults | null>(null)
 
 useEffect(() => {
   let cancelled = false;
@@ -52,7 +53,7 @@ async function handleSearchSubmit():Promise<void> {
   return (
    <div className="layout-container bg-slate-950">
       {pageState=="home" && <HomePage topMovies={topMovies} query={query} setQuery={setQuery} handleSearchSubmit={handleSearchSubmit}/>}
-      {pageState=="results" && <ResultsPage searchResults={searchResults}/>}
+      {pageState=="results" && <ResultsPage searchResults={searchResults} onBack={() => setPageState("home")} setFinalMovieDetails={setFinalMovieDetails} setPageState={setPageState}/>}
     </div>
   );
 }
