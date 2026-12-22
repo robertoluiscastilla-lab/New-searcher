@@ -3,9 +3,12 @@ import {getTopsPoster} from "../services/tmdb.tsx"
 
 interface HomePageProps {
   topMovies: Movie[];
+  query:string;
+  setQuery: (value:string) => void;
+  handleSearchSubmit: () => void;
 }
 
-export function HomePage({topMovies}:HomePageProps) {
+export function HomePage({topMovies, query, setQuery, handleSearchSubmit}:HomePageProps) {
 
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col justify-between px-4 py-8 sm:px-8">
@@ -28,12 +31,20 @@ export function HomePage({topMovies}:HomePageProps) {
           <div className="group relative flex items-center rounded-2xl bg-slate-900/90 border border-slate-800 shadow-lg shadow-black/40 transition-all duration-200 focus-within:border-amber-400/70 focus-within:ring-2 focus-within:ring-amber-400/20">
             <input
               type="search"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              onKeyDown={(e) => {
+                if(e.key === "Enter") {
+                  handleSearchSubmit();
+                }
+              }}
               placeholder="Enter the movie name"
               aria-label="Enter the movie name"
               className="w-full bg-transparent pl-5 pr-12 py-4 text-base text-slate-100 placeholder-slate-500 focus:outline-none [&::-webkit-search-cancel-button]:appearance-none"
             />
             <button
               type="button"
+              onClick={()=> setQuery("")}
               aria-label="Clear search"
               className="mr-2 flex h-9 w-9 items-center justify-center rounded-xl text-slate-400 text-xl leading-none transition-colors hover:bg-slate-800 hover:text-white cursor-pointer"
             >

@@ -1,4 +1,4 @@
-import type { Movie, TmdbMovieResponse } from "../types"
+import type { Movie, TmdbMovieResponse, QueryResults} from "../types"
 
 const BASE_URL = "https://image.tmdb.org/t/p/w780";
 const API_KEY = import.meta.env.VITE_TMDB_API_KEY;
@@ -26,4 +26,30 @@ export function getTopsPoster(i:number, top:Movie[]):string {
   }
 
     return BASE_URL + top[i].poster_path;
+}
+
+export async function findMovies(movieName:string):Promise<QueryResults[]> {
+  try {
+    const fetched = await fetch(
+      `https://api.themoviedb.org/3/search/movie?api_key=${API_KEY}&query=${encodeURIComponent(movieName)}`
+    );
+
+    if (!fetched.ok) {
+      throw new Error(`Error in the petition: ${fetched.status}`);
+    }
+
+    const allMovieData = await fetched.json();
+
+    return allMovieData.results;
+
+  } catch (error) {
+
+  if (error instanceof Error) {
+    console.error("Problems during the launch phase:", error.message);
+  } else {
+    console.error("Problems during the launch phase:", error);
+  }
+  return [];
+  
+}
 }

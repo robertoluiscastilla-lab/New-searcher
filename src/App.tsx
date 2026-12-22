@@ -1,12 +1,14 @@
 import {useState, useEffect} from 'react'
 import {HomePage} from './components/HomePage'
-import type {PageState, Movie} from './types'; 
-import {getTopMovies} from "./services/tmdb.tsx"
+import type {PageState, Movie, QueryResults} from './types'; 
+import {getTopMovies, findMovies} from "./services/tmdb.tsx"
 
 function App() {
 
-    const [pageState, _setPageState] = useState<PageState>("home")
+    const [pageState, setPageState] = useState<PageState>("home")
     const [topMovies, setTopMovies] = useState<Movie[]>([]);
+    const [query, setQuery] = useState("");
+    const [_searchResults, setSearchResults] = useState<QueryResults[]>([]) ;
 
 useEffect(() => {
   let cancelled = false;
@@ -31,13 +33,26 @@ useEffect(() => {
   };
 }, []);
 
+async function handleSearchSubmit():Promise<void> {
+
+  const cleanQuery = query.trim();
+
+  if (!cleanQuery) return;
+
+  setPageState("results");
+
+  const results = await findMovies(cleanQuery);
+
+  setSearchResults(results);
+  
+}
 
 
   return (
    <div className="layout-container ">
-      {pageState=="home" && <HomePage topMovies={topMovies} />}
+      {pageState=="home" && <HomePage topMovies={topMovies} query={query} setQuery={setQuery} handleSearchSubmit={handleSearchSubmit}/>}
     </div>
   );
 }
 
-export default App;
+  export default App;
